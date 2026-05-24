@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Salary Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Salary Prediction</h1>
+
+    <form action="/predict_salary" method="POST">
+
+        <input type="number" step="any" name="experience" placeholder="Experience" required>
+
+        <input type="number" step="any" name="hiring_score" placeholder="Hiring Score" required>
+
+        <input type="number" step="any" name="company_volume" placeholder="Company Hiring Volume" required>
+
+        <input type="number" step="any" name="days_posted" placeholder="Days Since Posted" required>
+
+        <button type="submit">Predict Salary</button>
+
+    </form>
+
+    <h2>{{ salary_text }}</h2>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Recommendation System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Job Recommendation System</h1>
+
+    <p class="subtitle">
+        Enter a job title and get similar job recommendations
+    </p>
+
+    <!-- Recommendation Form -->
+
+    <form action="/recommend" method="POST">
+
+        <input type="text"
+               name="job_title"
+               placeholder="Enter Job Title"
+               required>
+
+        <button type="submit">
+            Recommend Jobs
+        </button>
+
+    </form>
+
+    <!-- Results -->
+
+    {% if recommendations %}
+
+        <div class="results">
+
+            <h2>Recommended Jobs</h2>
+
+            {% for job in recommendations %}
+
+                <div class="job-card">
+
+                    <h3>{{ job['Job Title'] }}</h3>
+
+                    <p>
+                        <strong>Company:</strong>
+                        {{ job['Company Name'] }}
+                    </p>
+
+                    <p>
+                        <strong>Skills:</strong>
+                        {{ job['Skills'] }}
+                    </p>
+
+                    <p>
+                        <strong>Industry:</strong>
+                        {{ job['Industry'] }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ job['Location'] }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
